@@ -1,0 +1,28 @@
+{
+  "id": "vienas/gga-bench-qwen4",
+  "title": "GGA Bench Qwen4",
+  "code_file": "gga_bench.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "huikang/cuda-13-0-nvcc",
+    "huikang/sglang-qwen4-cu130",
+    "teddybrown414/gga-practice-pack"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "huikang/qwen4-35b-a3b-fp8/Transformers/default/2"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machine_shape": "NvidiaRtxPro6000"
+}

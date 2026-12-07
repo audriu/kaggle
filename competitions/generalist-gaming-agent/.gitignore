@@ -1,0 +1,15 @@
+# Competition data, downloaded holdout games, and bundled Chromium/wheels (gitignored)
+data/
+dist/
+runs/
+tmp/
+tmp_logs/
+*.parquet
+*.zip
+*.mp4
+*.webm
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+!data/.gitkeep

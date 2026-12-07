@@ -18,6 +18,7 @@ folder is a self-contained "edit the agent, package it, submit it" loop driven b
 | [competitions/nfl-big-data-bowl-2027/](competitions/nfl-big-data-bowl-2027/) | Kaggle **Writeup** (≤2000 words, <10 figures) + attached **public Kaggle Notebook** |
 | [competitions/name-that-llm/](competitions/name-that-llm/) | code-competition **script kernel** `kernels/submit/submit.py` (18-way LLM authorship, balanced accuracy); training kernels in `kernels/train_*` run on Kaggle GPUs via `kaggle kernels push` |
 | [competitions/santa-2026/](competitions/santa-2026/) | combinatorial optimization **CSV** `dist/submission.csv` (`id,program` JSON instruction arrays for 48-register Elf Calculator, 1,000 puzzles, 100% public LB) |
+| [competitions/generalist-gaming-agent/](competitions/generalist-gaming-agent/) | offline GPU **Kaggle Notebook** (`kernels/submit/`, RTX Pro 6000) playing 32 real-time browser games from raw frames via `GGAInferenceServer` |
 
 The two Pokémon folders are one effort: the Strategy writeup describes the Simulation agent in
 [competitions/pokemon-tcg-ai-battle/agent/main.py](competitions/pokemon-tcg-ai-battle/agent/main.py)
@@ -109,6 +110,19 @@ python3 scripts/merge_best.py dist/best.csv dist/a.csv dist/b.csv
 
 100% public leaderboard (1,000 puzzles, minimize total instruction count; local exact score == LB).
 Plan and dated log live in `notes/` (`research_plan.md`, `progress_log.md`).
+
+Generalist Gaming Agent (`competitions/generalist-gaming-agent`):
+
+```bash
+uv pip install -r requirements.txt                 # numpy/pillow/fastapi/uvicorn/playwright/polars
+python scripts/setup_data.py --with-holdouts       # competition harness + 4 sample games + unseen holdout packs
+python scripts/local_test.py --unit                # deterministic unit tests for DSL, perception, controller sandbox
+python scripts/local_test.py --smoke --game off_line --seconds 15
+python scripts/build_kernel.py --target submit     # bundle src/gga_agent/ into kernels/submit/
+python scripts/submit.py --push -m "message"       # push RTX Pro 6000 notebook + submit to Kaggle
+```
+
+Real-time lockstep (20 fps, 200 ms decision grid), 32 games × 10 min (16 public incl. 4 sample games, 16 hidden private), offline RTX Pro 6000 (96 GB VRAM), 9 h total / 15 min startup / 90 s per step. Plan and dated log live in `notes/`.
 
 ## Architecture notes
 
