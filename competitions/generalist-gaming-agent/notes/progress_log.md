@@ -19,3 +19,9 @@
   - `vienas/gga-submit` v1 completed on RTX Pro 6000 in 23 s (verified all 6 inputs, prebuilt SM120 cache, Python 3.12, `huikang/gga-scripted-solvers`, self-test, `RoutedAgent`, `submission.parquet`).
   - `vienas/gga-submit` v2 (with `start_step.py` title-less game fix verified on local `g2048`: `0 -> 32` raw in 7 s) completed cleanly and **submitted to competition (`ref 59508304`, `SubmissionStatus.PENDING`, ~6 h eval)**.
   - Pushed head-to-head unseen-game CV benchmarks (`teddybrown414/gga-practice-pack`, 6 genres × 2.5 min, `USE_SAMPLE_SOLVERS=False`): `vienas/gga-bench` (Flash-Next) and `vienas/gga-bench-qwen4` (`Qwen4-35B-A3B-FP8`).
+- **Unseen-game CV #1 Results (6 genres × 2.5 min, pure generalist, no sample solvers):**
+  - **Qwen3.8-Flash-Next (W4A16 + MTP, `vienas/gga-bench` v1):** startup `370s`, median decode `157.0 tok/s`, coach `58 calls / 7 fallbacks / 0 errors`, `79.2%` KV cache reuse.
+    - `radius_raid=325 (0.0081)`, `g2048=976 (0.1220)`, `space_huggers=117 (0.0340)`, `canvas_cruiser=0.183 (0.0366)`, `elematter=4 (0.2000)`, `klondike=1 (0.0192)` → **MEAN = `0.0700`**.
+  - **Qwen4-35B-A3B-FP8 (FP8 + MTP, `vienas/gga-bench-qwen4` v1):** startup `279s` (-91s), median decode `217.9 tok/s` (+39%), max `339 tok/s`, KV usage `1%` at 41k ctx, coach `53 calls / 24 fallbacks / 0 errors`, `76.3%` KV cache reuse.
+    - `radius_raid=265 (0.0066)`, `g2048=2736 (0.3420)`, `space_huggers=121 (0.0420)`, `canvas_cruiser=0.232 (0.0465)`, `elematter=6 (0.3000)`, `klondike=2 (0.0385)` → **MEAN = `0.1293` (+85%, wins 5/6 genres!)**.
+  - **Diagnostic finding:** Qwen4 triggered `24/53` (45%) coach length-truncation fallbacks (`COACH_THINK=2000` too tight for Qwen4's deeper reasoning -> avg `13.4s/call`). Tuning Qwen4's thinking budget + concise-thinking prompt should roughly halve coach latency and unlock even stronger scores.
