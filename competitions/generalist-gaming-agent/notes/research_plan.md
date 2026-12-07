@@ -40,6 +40,10 @@ Auditing the top public stack (`Qwen3.8-Flash-Next` W4A16 + MTP drafter via Penn
 
 ## 4. Iteration Roadmap
 
-- **Milestone 1 (v1):** Modular `src/gga_agent/`, local unit + Chromium verification, push & submit v1 (`Qwen3.8-Flash-Next` + all 6 architectural upgrades + sample-game router for LB parity) to establish our live LB anchor.
-- **Milestone 2 (CV Harness):** Deploy `kernels/bench/` on Kaggle RTX Pro 6000 over `teddybrown414/gga-practice-pack` (unseen scorable games) to benchmark `v1` vs base public stack vs `Qwen4-35B-A3B-FP8`.
-- **Milestone 3 (v2+ Hidden-Game Push):** Iterate strictly on CV-proven hidden-game gains — controller synthesis quality (multi-frame velocity, grid solvers, self-verifying controllers), model speed/quality (`Qwen4-35B-A3B` vs `Flash-Next` FP8-PLE), better `obs.frames`/`obs.history` exploitation, and genre-adaptive meta-control.
+- **Milestone 1 (v1 — DONE, LB pending `ref 59508304`):** Modular `src/gga_agent/`, local unit + Chromium verification (`g2048` start-step fix), pushed & submitted `vienas/gga-submit` v2 (`Qwen3.8-Flash-Next` + all 6 architectural upgrades + sample-game router) as our live LB anchor.
+- **Milestone 2 (CV Harness — DONE, decisive winner found):** Ran head-to-head unseen-game CV on Kaggle RTX Pro 6000 over `teddybrown414/gga-practice-pack` (6 genres × 2.5 min, `USE_SAMPLE_SOLVERS=False`). **`Qwen4-35B-A3B-FP8` (`0.1293`) beat `Qwen3.8-Flash-Next` (`0.0700`) by +85% (won 5/6 genres)** with 91 s faster startup and +39% faster decode (`217.9 tok/s`), despite `24/53` coach calls hitting `COACH_THINK=2000`.
+- **Milestone 3 (v2 Qwen4 + Hidden-Game Push — NEXT):**
+  1. Fix Qwen4's `24/53` coach length-truncation fallback (tune `COACH_THINK` / concise thinking budget + check SGLang Qwen4 thinking-budget support).
+  2. Add rich per-game diagnostics (controller source, reject reasons, coach notes, actor latency) to `bench_results.json` to systematically diagnose & lift low-scoring genres (`radius_raid`, `space_huggers`, `canvas_cruiser`, `klondike`).
+  3. Benchmark `Qwen4-35B-A3B-NVFP4` (`evilpsycho42/qwen4-35b-a3b-nvfp4`, 46.9 GB) vs `Qwen4-35B-A3B-FP8` (60.2 GB) and explore higher-frequency controller synthesis, `obs.frames` velocity/optical-flow cues, and multi-game curriculum evaluation on `alexchilton/gga-open-jam-games-test-set`.
+  4. Submit verified **v2 (`Qwen4-35B-A3B-FP8`)** to Kaggle LB and compare against v1 (`ref 59508304`).
