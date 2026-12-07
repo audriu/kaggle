@@ -45,9 +45,9 @@ dist/             # built submission
 ## Setup
 
 ```bash
-cd /home/a/code/kaggle
+cd /home/a/Music/kaggle
 source .venv/bin/activate
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 cd competitions/kaggriculture
 python scripts/setup_data.py

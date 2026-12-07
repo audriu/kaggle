@@ -34,7 +34,7 @@ dist/              # packaged writeup outputs (gitignored)
 ## Day-to-day
 
 ```bash
-cd /home/a/code/kaggle
+cd /home/a/Music/kaggle
 source .venv/bin/activate
 
 cd competitions/pokemon-tcg-ai-battle-challenge-strategy

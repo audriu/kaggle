@@ -1,12 +1,12 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to coding agents working in this repository.
 
 ## What this repo is
 
 A workspace for Kaggle competitions, one folder per competition under
-[competitions/](competitions/): three **agent/simulation** tracks plus one **analytics writeup**
-hackathon (NFL Big Data Bowl 2027). There is no library, no test suite, and no linter config — each
+[competitions/](competitions/): spanning **agent/simulation**, **analytics writeup**,
+**ML code-competition**, and **combinatorial optimization** tracks. There is no library, no test suite, and no linter config — each
 folder is a self-contained "edit the agent, package it, submit it" loop driven by small
 `scripts/*.py` CLIs. Shared deps (`kaggle`, `kaggle-environments`) live at the repo root.
 
@@ -26,15 +26,16 @@ and requires Simulation participation.
 ## Environment
 
 ```bash
-cd /home/a/code/kaggle
-source .venv/bin/activate     # already created; python3.12
-pip install -r requirements.txt
+cd /home/a/Music/kaggle
+source .venv/bin/activate     # already created via uv; python3.12 (no pip inside .venv)
+uv pip install -r requirements.txt
 ```
 
 All commands below run from inside the relevant competition folder. Kaggle API calls need
 `~/.kaggle/access_token` (or `~/.kaggle/kaggle.json`, chmod 600) and accepted competition rules;
 `setup_data.py` / `submit.py` print recovery instructions when either is missing. Note:
 `kaggle==2.2.5` omits `six` from its declared deps, so install `six` alongside `kaggle` in `.venv`.
+Use `uv pip install` (not `pip install`) to add packages to `.venv`.
 
 `data/`, `dist/`, `tmp_logs/` are gitignored. Competition card data and the `cg/` SDK are
 **Competition Use only** — never copy them out of `data/` into tracked paths.
@@ -82,7 +83,7 @@ Name That LLM (`competitions/name-that-llm`): see its README; `scripts/cpu_membe
 NFL Big Data Bowl 2027 (`competitions/nfl-big-data-bowl-2027`):
 
 ```bash
-pip install -r requirements.txt             # per-competition data-science deps (pandas/polars/sklearn/…)
+uv pip install -r requirements.txt          # per-competition data-science deps (pandas/polars/sklearn/…)
 python scripts/setup_data.py --parquet      # ~2.2 GiB kaggle download → data/ + data/parquet cache
 python scripts/data_summary.py [--small] [--out notes/data_summary.md]
 python scripts/package_writeup.py           # dist/writeup.md, word + figure count gates

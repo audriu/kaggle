@@ -58,10 +58,10 @@ dist/                # packaged writeup outputs (gitignored)
 ## Setup
 
 ```bash
-cd /home/a/code/kaggle
+cd /home/a/Music/kaggle
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install -r competitions/nfl-big-data-bowl-2027/requirements.txt
+uv pip install -r requirements.txt
+uv pip install -r competitions/nfl-big-data-bowl-2027/requirements.txt
 
 cd competitions/nfl-big-data-bowl-2027
 python scripts/setup_data.py --parquet     # ~2.2 GiB download, then CSV → parquet

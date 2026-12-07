@@ -78,9 +78,9 @@ data/                  # competition zip + sample_submission (gitignored)
 ## One-time setup
 
 ```bash
-cd /home/a/code/kaggle
+cd /home/a/Music/kaggle
 source .venv/bin/activate   # already created
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 cd competitions/pokemon-tcg-ai-battle
 # Kaggle API token → ~/.kaggle/kaggle.json (chmod 600)

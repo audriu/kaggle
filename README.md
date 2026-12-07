@@ -16,9 +16,9 @@ PTCG Strategy requires Simulation participation. Shared deps live at the repo ro
 ## Setup
 
 ```bash
-cd /home/a/code/kaggle
+cd /home/a/Music/kaggle
 source .venv/bin/activate
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 Then work inside the competition folder you care about (see that folder’s README).
@@ -27,5 +27,5 @@ Then work inside the competition folder you care about (see that folder’s READ
 - **PTCG Simulation** — `cd competitions/pokemon-tcg-ai-battle && python scripts/submit.py`
 - **PTCG Strategy** — `cd competitions/pokemon-tcg-ai-battle-challenge-strategy && python scripts/submit.py --open` (final Submit is in the Kaggle Writeup UI)
 - **Name That LLM** — `cd competitions/name-that-llm && python scripts/fit_blend.py && kaggle kernels push -p kernels/submit` then `kaggle competitions submit -k vienas/ntl-submit -v <version> -f submission.parquet -m msg`
-- **NFL Big Data Bowl 2027** — `cd competitions/nfl-big-data-bowl-2027 && pip install -r requirements.txt && python scripts/setup_data.py --parquet` then `python scripts/submit.py --open` (Writeup UI)
+- **NFL Big Data Bowl 2027** — `cd competitions/nfl-big-data-bowl-2027 && uv pip install -r requirements.txt && python scripts/setup_data.py --parquet` then `python scripts/submit.py --open` (Writeup UI)
 - **Santa 2026** — `cd competitions/santa-2026 && g++ -O3 -march=native -fopenmp -std=c++20 solver/solve.cpp -o solver/solve && ./solver/solve data/puzzles.csv dist/submission.csv && ../../.venv/bin/python scripts/submit.py -f dist/submission.csv -m msg`

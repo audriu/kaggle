@@ -44,7 +44,7 @@ notes/                progress log, research notes
 ## Day-to-day
 
 ```bash
-cd /home/a/code/kaggle && source .venv/bin/activate && cd competitions/name-that-llm
+cd /home/a/Music/kaggle && source .venv/bin/activate && cd competitions/name-that-llm
 python scripts/cpu_members.py                      # OOF for stylegram + style_lgb (CPU, ~2 min)
 python scripts/fit_blend.py                        # weights + simulations -> blend/weights.json
 python scripts/sim_twins.py --write                # simulate layouts, pick cluster-centred twin weights -> blend/twins.json (needs tmp/out_frozen2 + tmp/out_lora)
