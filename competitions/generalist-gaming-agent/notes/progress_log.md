@@ -15,4 +15,7 @@
   - `backend.py` & `sglang_launcher.py`: stateful 64k prefix-cached `CoachConvo`, async `BackgroundCoach`, `SGLangBackend`, `MockBackend`, and offline Pennyroyal SGLang + SM120 cache launcher (with `.tgz.bin` support for `carsonrodrigues/py312-portable`).
   - `agent.py`: zero artificial sleep padding, 2-frame actor (`512px` prev + `1024px` now), keyboard+mouse `MODE: turns` gated by real stillness + anti-merge guard, guarded live-mode `coach-act` execution, persistent `REFLECT:` failure notes, score plateau detection (`>=45s`), and flash-resilient controller lifecycle.
 - **Local tests:** All unit tests (`protocol_dsl`, `perception`, `controller_enhanced`, `agent_upgrades`) and live headless Chromium smoke test on `off_line` (`ok`, 39 steps, 0 refusals) PASSED.
-- **Kaggle push:** Built & pushed `vienas/gga-submit` v1 (`NvidiaRtxPro6000`, `Qwen3.8-Flash-Next` W4A16 AutoRound + MTP drafter + `ozertuu/gga-sglang-cache-builder` + `huikang/gga-scripted-solvers`).
+- **Kaggle push & submission #1:**
+  - `vienas/gga-submit` v1 completed on RTX Pro 6000 in 23 s (verified all 6 inputs, prebuilt SM120 cache, Python 3.12, `huikang/gga-scripted-solvers`, self-test, `RoutedAgent`, `submission.parquet`).
+  - `vienas/gga-submit` v2 (with `start_step.py` title-less game fix verified on local `g2048`: `0 -> 32` raw in 7 s) completed cleanly and **submitted to competition (`ref 59508304`, `SubmissionStatus.PENDING`, ~6 h eval)**.
+  - Pushed head-to-head unseen-game CV benchmarks (`teddybrown414/gga-practice-pack`, 6 genres × 2.5 min, `USE_SAMPLE_SOLVERS=False`): `vienas/gga-bench` (Flash-Next) and `vienas/gga-bench-qwen4` (`Qwen4-35B-A3B-FP8`).
